@@ -1,2 +1,5 @@
 # 测试文件
-src/test/**
+**/test
+
+# 生成文件
+**/target
