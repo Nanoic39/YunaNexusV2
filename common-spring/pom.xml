@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>common-spring</artifactId>
-    <version>0.0.1</version>
+    <version>${common-spring.version}</version>
     <name>common-spring</name>
     <description>Spring 公共基础能力及自动装配</description>
 

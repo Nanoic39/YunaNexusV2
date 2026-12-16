@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>common-id</artifactId>
-    <version>0.0.1</version>
+    <version>${common-id.version}</version>
     <name>common-id</name>
     <description>模块内分布式 ID 生成与自适应号段缓冲</description>
 

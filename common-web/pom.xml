@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>common-web</artifactId>
-    <version>0.0.1</version>
+    <version>${common-web.version}</version>
     <name>common-web</name>
     <description>含Web相关的核心依赖(禁止被Gateway引入)</description>
 

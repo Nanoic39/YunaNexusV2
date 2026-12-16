@@ -11,11 +11,14 @@
 
     <!-- 自定义模块 -->
     <modules>
-        <!-- common -->
+        <!-- 公共基础模块 -->
         <module>common-core</module>
         <module>common-web</module>
         <module>common-id</module>
         <module>common-spring</module>
+
+        <!-- 核心业务服务 -->
+        <module>yuna-auth</module>
     </modules>
 
     <properties>
@@ -42,6 +45,7 @@
 
         <!-- Maven编译管理 -->
         <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
+        <flatten-maven-plugin.version>1.10.1</flatten-maven-plugin.version>
 
         <!-- 自定义common模块版本管理 -->
         <common-core.version>0.0.1</common-core.version>
@@ -50,7 +54,7 @@
         <common-id.version>0.0.1</common-id.version>
 
         <!-- 自定义模块版本管理 -->
-        <yuna.auth.version>1.0.0.0</yuna.auth.version>
+        <yuna-auth.version>0.0.0.1</yuna-auth.version>
     </properties>
 
     <dependencyManagement>
@@ -89,7 +93,7 @@
                 <version>${nimbus-jose-jwt.version}</version>
             </dependency>
 
-            <!-- 自定义包 -->
+            <!-- 自定义公共模块 -->
             <dependency>
                 <groupId>cc.nanoic.yunanexus</groupId>
                 <artifactId>common-core</artifactId>
@@ -113,11 +117,35 @@
                 <artifactId>common-id</artifactId>
                 <version>${common-id.version}</version>
             </dependency>
+
+            <!-- 核心业务 -->
+            <dependency>
+                <groupId>cc.nanoic.yunanexus</groupId>
+                <artifactId>yuna-auth</artifactId>
+                <version>${yuna-auth.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
     <!-- 构建配置 -->
     <build>
+        <!-- 统一资源文件处理 -->
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+
+                <!-- 保留 Spring Boot 环境变量占位符 -->
+                <filtering>false</filtering>
+
+                <!-- 排除仅用于开发和部署参考的配置模板 -->
+                <excludes>
+                    <exclude>**/*.example</exclude>
+                    <exclude>**/*.example.*</exclude>
+                </excludes>
+            </resource>
+        </resources>
+
         <plugins>
             <!-- Java 编译及注解处理器配置 -->
             <plugin>
@@ -135,8 +163,34 @@
                     </annotationProcessorPaths>
                 </configuration>
             </plugin>
+
+            <!-- 自动替换并扁平化自定义版本号变量 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>${flatten-maven-plugin.version}</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <flattenMode>oss</flattenMode>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
-
 
 </project>

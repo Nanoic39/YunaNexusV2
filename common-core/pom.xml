@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>common-core</artifactId>
-    <version>0.0.1</version>
+    <version>${common-core.version}</version>
     <name>common-core</name>
     <description>通用核心依赖(包括Gateway)</description>
 
