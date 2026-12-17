@@ -3,12 +3,20 @@ server:
 
 spring:
   cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848} # Nacos 服务地址
+      # nacos 认证
+      username: ${NACOS_USERNAME}
+      password: ${NACOS_PASSWORD}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:yuna-nexus-local} # 服务所属命名空间
+        group: YUNA_NEXUS # 服务所属分组
     gateway:
       server:
         webflux:
           routes: # 服务路由
             - id: YunaAuth # 用户身份认证、授权及账号管理服务
-              uri: http://127.0.0.1:19000 # TODO: 接入Nacos后需要调整为Nacos地址
+              uri: lb://YunaAuth
               predicates: # 路由匹配
                 - Path=/api/auth/**
               filters: # 前缀过滤层级
@@ -17,4 +25,4 @@ spring:
 logging:
   level:
     root: INFO
-    cc.nanoic.yunanexus.yunaauth: DEBUG
+    cc.nanoic.yunanexus.yunagateway: DEBUG

@@ -1,6 +1,7 @@
 package cc.nanoic.yunanexus.commonweb.autoconfigure;
 
 import cc.nanoic.yunanexus.commonspring.context.ServiceInfo;
+import cc.nanoic.yunanexus.commonweb.filter.TraceIdFilter;
 import cc.nanoic.yunanexus.commonweb.handler.GlobalExceptionHandler;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -22,6 +23,7 @@ public class YunaWebAutoConfiguration {
 
     /**
      * 注册全局异常处理器
+     *
      * @param serviceInfo 当前运行服务的基础信息
      * @return 全局异常处理器
      */
@@ -29,6 +31,17 @@ public class YunaWebAutoConfiguration {
     @ConditionalOnMissingBean
     public GlobalExceptionHandler globalExceptionHandler(ServiceInfo serviceInfo) {
         return new GlobalExceptionHandler(serviceInfo);
+    }
+
+    /**
+     * 注册请求追踪过滤器
+     *
+     * @return 请求追踪过滤器
+     */
+    @Bean
+    @ConditionalOnMissingBean
+    public TraceIdFilter traceIdFilter() {
+        return new TraceIdFilter();
     }
 
 }

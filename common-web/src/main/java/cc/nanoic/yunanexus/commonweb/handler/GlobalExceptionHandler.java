@@ -6,6 +6,7 @@ import cc.nanoic.yunanexus.commoncore.error.CommonErrorCode;
 import cc.nanoic.yunanexus.commoncore.error.ErrorCode;
 import cc.nanoic.yunanexus.commoncore.error.ErrorMessage;
 import cc.nanoic.yunanexus.commoncore.response.Result;
+import cc.nanoic.yunanexus.commoncore.trace.TraceId;
 import cc.nanoic.yunanexus.commonspring.context.ServiceInfo;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -100,13 +101,15 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpStatusCode httpStatusCode,
             WebRequest webRequest
     ) {
-        ErrorCode errorCode = CommonErrorCode.ERROR_INTERNAL;
+        // 根据框架提供的 HTTP 状态匹配通用业务错误定义
+        ErrorCode errorCode = switch (httpStatusCode.value()) {
+            case 400 -> CommonErrorCode.ERROR_PARAM;
+            case 429 -> CommonErrorCode.ERROR_RATE_LIMIT;
 
-        if (httpStatusCode.value() == 400) {
-            errorCode = CommonErrorCode.ERROR_PARAM;
-        } else if (httpStatusCode.is4xxClientError()) {
-            errorCode = CommonErrorCode.ERROR_REQUEST;
-        }
+            default -> httpStatusCode.is4xxClientError()
+                    ? CommonErrorCode.ERROR_REQUEST
+                    : CommonErrorCode.ERROR_INTERNAL;
+        };
 
         // 多种 HTTP 请求异常共用业务码时，补充具体的请求失败原因
         String reason = switch (httpStatusCode.value()) {
@@ -169,11 +172,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
         // 关联当前请求已有的链路追踪 ID
         Object traceId = webRequest.getAttribute(
-                "traceId",
+                TraceId.ATTRIBUTE,
                 WebRequest.SCOPE_REQUEST
         );
 
-        if (traceId instanceof String id && !id.isBlank()) {
+        if (traceId instanceof String id && TraceId.isValid(id)) {
             result = result.withTraceId(id);
         }
 

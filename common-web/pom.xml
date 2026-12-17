@@ -25,9 +25,11 @@
             <artifactId>spring-webmvc</artifactId>
         </dependency>
 
+        <!-- Servlet API -->
         <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
         </dependency>
 
         <!-- 自定义 common 模块 -->

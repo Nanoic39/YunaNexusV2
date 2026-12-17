@@ -2,6 +2,18 @@ server:
   # 本地开发端口
   port: 19000
 
+spring:
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848} # Nacos 服务地址
+      # nacos 认证
+      username: ${NACOS_USERNAME}
+      password: ${NACOS_PASSWORD}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:yuna-nexus-local} # 服务所属命名空间
+        group: YUNA_NEXUS # 服务所属分组
+
+
 logging:
   level:
     root: INFO

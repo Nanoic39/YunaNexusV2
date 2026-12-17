@@ -15,9 +15,16 @@
     <description>通用核心依赖(包括Gateway)</description>
 
     <dependencies>
+        <!-- 空值契约注解依赖 -->
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
+            <optional>true</optional>
         </dependency>
 
 
