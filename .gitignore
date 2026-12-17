@@ -5,13 +5,13 @@
 # **/test
 
 # 配置文件
+**/application-*.yaml
+**/application-*.yml
+
 !**/application.yaml
 !**/application.yml
 !**/application-*.example.yaml
 !**/application-*.example.yml
-
-**/application-*.yaml
-**/application-*.yml
 
 
 # 环境变量

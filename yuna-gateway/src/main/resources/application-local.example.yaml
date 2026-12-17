@@ -1,0 +1,20 @@
+server:
+  port: 8888
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes: # 服务路由
+            - id: YunaAuth # 用户身份认证、授权及账号管理服务
+              uri: http://127.0.0.1:19000 # TODO: 接入Nacos后需要调整为Nacos地址
+              predicates: # 路由匹配
+                - Path=/api/auth/**
+              filters: # 前缀过滤层级
+                - StripPrefix=2
+
+logging:
+  level:
+    root: INFO
+    cc.nanoic.yunanexus.yunaauth: DEBUG

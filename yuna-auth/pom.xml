@@ -10,8 +10,7 @@
     </parent>
 
     <artifactId>yuna-auth</artifactId>
-    <!-- 版本独立控制 -->
-    <version>${yuna.auth.version}</version>
+    <version>${yuna-auth.version}</version>
     <name>yuna-auth</name>
     <description>用户身份认证、授权及账号管理服务</description>
 
@@ -32,6 +31,12 @@
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
+        </dependency>
+
+        <!-- Sentinel 业务资源流量治理 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
         </dependency>
 
         <!-- 自定义公共基础包 -->
