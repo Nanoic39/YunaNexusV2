@@ -101,6 +101,26 @@ public enum GatewayErrorCode implements ErrorCode {
             503,
             "请求被流量治理规则拒绝",
             Tips.of("服务暂不可用，请稍后重试")
+    ),
+
+    /**
+     * API 分组请求频率超过限制
+     */
+    API_GROUP_RATE_LIMIT(
+            101009,
+                    429,
+                    "API 分组请求频率超过限制",
+            Tips.of("请求过于频繁，请稍后重试")
+    ),
+
+    /**
+     * 网关全局入口请求频率超过限制
+     */
+    GLOBAL_RATE_LIMIT(
+            101010,
+                    429,
+                    "网关入口请求频率超过限制",
+            Tips.of("系统繁忙，请稍后重试")
     );
 
     private final int code;

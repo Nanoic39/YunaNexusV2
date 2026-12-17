@@ -11,6 +11,43 @@ spring:
       discovery:
         namespace: ${NACOS_NAMESPACE:yuna-nexus-local} # 服务所属命名空间
         group: YUNA_NEXUS # 服务所属分组
+    sentinel:
+      eager: true # 启用时应用程序启动时立即初始化，而不是等第一条业务请求进来才懒加载
+      # 动态规则数据源
+      datasource:
+        # API 分组定义
+        gateway-api:
+          nacos:
+            server-addr: ${spring.cloud.nacos.server-addr}
+            username: ${spring.cloud.nacos.username}
+            password: ${spring.cloud.nacos.password}
+            namespace: ${spring.cloud.nacos.discovery.namespace}
+            group-id: ${spring.cloud.nacos.discovery.group}
+            data-id: yuna-gateway-api-groups.json
+            data-type: json
+            rule-type: gw-api-group # 用于 API 分组定义
+        # 路由及 API 分组限流规则
+        gateway-flow:
+          nacos:
+            server-addr: ${spring.cloud.nacos.server-addr}
+            username: ${spring.cloud.nacos.username}
+            password: ${spring.cloud.nacos.password}
+            namespace: ${spring.cloud.nacos.discovery.namespace}
+            group-id: ${spring.cloud.nacos.discovery.group}
+            data-id: yuna-gateway-flow-rules.json
+            data-type: json
+            rule-type: gw-flow # 用于 Gateway 路由和API 分组
+        # 全局入口限流规则
+        gateway-entry-flow:
+          nacos:
+            server-addr: ${spring.cloud.nacos.server-addr}
+            username: ${spring.cloud.nacos.username}
+            password: ${spring.cloud.nacos.password}
+            namespace: ${spring.cloud.nacos.discovery.namespace}
+            group-id: ${spring.cloud.nacos.discovery.group}
+            data-id: yuna-gateway-entry-flow-rules.json
+            data-type: json
+            rule-type: flow # 用于普通 Sentinel 资源
     gateway:
       server:
         webflux:

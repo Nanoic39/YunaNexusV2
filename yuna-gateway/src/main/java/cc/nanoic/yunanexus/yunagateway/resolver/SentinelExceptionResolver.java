@@ -3,6 +3,8 @@ package cc.nanoic.yunanexus.yunagateway.resolver;
 import cc.nanoic.yunanexus.commoncore.error.CommonErrorCode;
 import cc.nanoic.yunanexus.commoncore.error.ErrorCode;
 import cc.nanoic.yunanexus.yunagateway.error.GatewayErrorCode;
+import cc.nanoic.yunanexus.yunagateway.filter.GlobalRateLimitWebFilter;
+import com.alibaba.csp.sentinel.adapter.gateway.common.api.GatewayApiDefinitionManager;
 import com.alibaba.csp.sentinel.slots.block.AbstractRule;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.alibaba.csp.sentinel.slots.block.authority.AuthorityException;
@@ -100,12 +102,27 @@ public final class SentinelExceptionResolver {
             ServerWebExchange exchange,
             @Nullable String resource
     ) {
+        if (resource == null || resource.isBlank()) {
+            return CommonErrorCode.ERROR_RATE_LIMIT;
+        }
+
+        // 全局入口限流
+        if (GlobalRateLimitWebFilter.RESOURCE_NAME.equals(resource)) {
+            return GatewayErrorCode.GLOBAL_RATE_LIMIT;
+        }
+
+        // 网关路由限流
         Route route = exchange.getAttribute(
                 ServerWebExchangeUtils.GATEWAY_ROUTE_ATTR
         );
 
         if (route != null && route.getId().equals(resource)) {
             return GatewayErrorCode.ROUTE_RATE_LIMIT;
+        }
+
+        // API 分组限流
+        if (GatewayApiDefinitionManager.getApiDefinition(resource) != null) {
+            return GatewayErrorCode.API_GROUP_RATE_LIMIT;
         }
 
         return CommonErrorCode.ERROR_RATE_LIMIT;

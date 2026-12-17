@@ -43,6 +43,12 @@ cd {放置Nacos的路径}\nacos\bin
 |YunaNexus Local|`yuna-nexus-local`|本地开发环境命名空间|
 |YunaNexus Test|`yuna-nexus-test`|测试环境命名空间|
 
+### 5. 编辑 Sentinel 配置
+> 进入 `配置管理/配置列表` 页面进行配置，注意命名空间选择 `yuna-nexus-local`
+
+TODO：此部分内容待完善
+
+
 ### 附表
 ```powershell
 # 两次输出依次替换上方配置对应的 Token 密钥和节点身份值
@@ -61,6 +67,8 @@ $rng.Dispose()
 ```bash
 待完善
 ```
+
+
 
 # 业务错误码规范
 ```text

@@ -56,7 +56,7 @@
 
         <!-- 自定义模块版本管理 -->
         <yuna-auth.version>0.0.0.1</yuna-auth.version>
-        <yuna-gateway.version>0.0.0.1</yuna-gateway.version>
+        <yuna-gateway.version>0.0.0.2</yuna-gateway.version>
     </properties>
 
     <dependencyManagement>
